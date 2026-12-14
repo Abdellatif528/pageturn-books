@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PageTurn Books – Home</title>
+  <meta name="description" content="PageTurn Books: an online bookshop designed for every reader.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- WCAG 2.4.1 Bypass Blocks: lets keyboard and screen reader users jump past the navigation -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">PageTurn <span>Books</span></a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="catalogue.html">Browse books</a></li>
+          <li><a href="basket.html">Basket <span class="basket-count">(0 items)</span></a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 id="hero-title">Books for every reader</h1>
+        <p class="lead">Classic and new titles, delivered to your door. Our shop is designed so that everyone can browse and buy with ease, whatever device or assistive technology you use.</p>
+
+        <!-- role="search" creates a search landmark for screen reader users -->
+        <form class="search-form" role="search" action="catalogue.html" method="get">
+          <label for="search">Search by title or author</label>
+          <div class="search-row">
+            <input type="search" id="search" name="q" autocomplete="off">
+            <button type="submit" class="btn btn-primary">Search</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="container section" aria-labelledby="featured-title">
+      <h2 id="featured-title">Featured books</h2>
+      <ul class="book-grid">
+        <li class="book-card">
+          <img src="images/pride-and-prejudice.svg" alt="Cover of Pride and Prejudice by Jane Austen" width="200" height="300">
+          <h3><a href="book.html?id=1">Pride and Prejudice</a></h3>
+          <p class="author">Jane Austen</p>
+          <p class="price">£7.99</p>
+          <p class="stock in-stock">In stock</p>
+        </li>
+        <li class="book-card">
+          <img src="images/frankenstein.svg" alt="Cover of Frankenstein by Mary Shelley" width="200" height="300">
+          <h3><a href="book.html?id=2">Frankenstein</a></h3>
+          <p class="author">Mary Shelley</p>
+          <p class="price">£6.49</p>
+          <p class="stock in-stock">In stock</p>
+        </li>
+        <li class="book-card">
+          <img src="images/jane-eyre.svg" alt="Cover of Jane Eyre by Charlotte Brontë" width="200" height="300">
+          <h3><a href="book.html?id=3">Jane Eyre</a></h3>
+          <p class="author">Charlotte Brontë</p>
+          <p class="price">£8.50</p>
+          <p class="stock low-stock">Only 2 left</p>
+        </li>
+      </ul>
+      <p><a class="btn btn-secondary" href="catalogue.html">See all books</a></p>
+    </section>
+
+    <section class="container section info-grid" aria-label="Why shop with us">
+      <div class="info-box">
+        <h2>Free UK delivery</h2>
+        <p>On all orders over £20. The delivery cost is shown before you pay, with no hidden charges.</p>
+      </div>
+      <div class="info-box">
+        <h2>Easy to read</h2>
+        <p>Large, clear text, strong colour contrast and a layout that works on phones, tablets and computers.</p>
+      </div>
+      <div class="info-box">
+        <h2>Your data is safe</h2>
+        <p>We only ask for the details needed to deliver your order. Read our <a href="privacy.html">privacy notice</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="accessibility.html">Accessibility statement</a></li>
+          <li><a href="privacy.html">Privacy notice</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+      <p>&copy; 2026 PageTurn Books. A student prototype – no real orders are taken.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>
