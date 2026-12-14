@@ -1,0 +1,308 @@
+/* =========================================================
+   PageTurn Books – shared stylesheet
+   Author: Person 1 (layout, navigation, Home and Catalogue)
+   All colour pairs checked for at least 4.5:1 contrast (WCAG 1.4.3)
+   ========================================================= */
+
+:root {
+  --navy: #1b2a41;        /* header/footer background – white text 14.6:1 */
+  --cream: #fbf8f2;       /* page background */
+  --text: #1f1f1f;        /* body text on cream 15.9:1 */
+  --muted: #4a4a4a;       /* secondary text on white 8.9:1 */
+  --accent: #8c2f39;      /* buttons/links – white text 8.1:1 */
+  --accent-dark: #6b2029;
+  --focus: #ffbf47;       /* focus ring, visible on dark and light */
+  --green: #1e6b34;       /* "In stock" on white 6.5:1 */
+  --amber: #8a4b00;       /* "Only 2 left" on white 6.3:1 */
+  --grey: #595959;        /* "Out of stock" on white 7.0:1 */
+  --radius: 6px;
+  --max-width: 1100px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { font-size: 100%; }          /* respects the user's browser font size */
+
+body {
+  margin: 0;
+  font-family: Verdana, "Segoe UI", Arial, sans-serif;  /* clear, wide letters for readability */
+  font-size: 1.0625rem;
+  line-height: 1.6;                /* WCAG 1.4.12 text spacing */
+  color: var(--text);
+  background: var(--cream);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 { line-height: 1.25; font-family: Georgia, "Times New Roman", serif; }
+h1 { font-size: 2.25rem; margin: 1.5rem 0 1rem; }
+h2 { font-size: 1.6rem; margin: 2rem 0 1rem; }
+h3 { font-size: 1.2rem; margin: 0.75rem 0 0.25rem; }
+
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--accent-dark); text-decoration-thickness: 2px; }
+
+/* WCAG 2.4.7 Focus Visible – a strong outline on every focusable element */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--navy);
+}
+
+main:focus { outline: none; }
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.section { padding-bottom: 2rem; }
+
+/* Hidden visually but still read by screen readers */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  background: var(--focus);
+  color: #000;
+  padding: 0.75rem 1rem;
+  font-weight: bold;
+  z-index: 100;
+  border-radius: var(--radius);
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- Header & navigation ---------- */
+.site-header { background: var(--navy); color: #fff; }
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.logo {
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+.logo span { color: var(--focus); }
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.main-nav a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.6rem 0.9rem;            /* 44px-high touch targets (WCAG 2.5.8) */
+  min-height: 44px;
+  border-radius: var(--radius);
+}
+.main-nav a:hover { background: rgba(255, 255, 255, 0.12); text-decoration: underline; }
+
+/* Current page shown by an underline as well as colour (WCAG 1.4.1) */
+.main-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  font-weight: bold;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  font: inherit;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* ---------- Breadcrumb ---------- */
+.breadcrumb ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+}
+.breadcrumb li + li::before { content: "›"; margin: 0 0.5rem; color: var(--muted); }
+
+/* ---------- Hero & search ---------- */
+.hero {
+  background: #efe6d6;
+  padding: 2rem 0 2.5rem;
+  border-bottom: 1px solid #d9ccb3;
+}
+.lead { font-size: 1.15rem; max-width: 60ch; }
+
+.search-form { margin-top: 1.5rem; max-width: 560px; }
+.search-form label { display: block; font-weight: bold; margin-bottom: 0.4rem; }
+.search-row { display: flex; gap: 0.5rem; }
+
+input[type="search"],
+select {
+  flex: 1;
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  min-height: 44px;
+  border: 2px solid #5f5f5f;          /* 3:1 non-text contrast (WCAG 1.4.11) */
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--text);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  font: inherit;
+  font-weight: bold;
+  padding: 0.6rem 1.2rem;
+  min-height: 44px;
+  border-radius: var(--radius);
+  border: 2px solid var(--accent);
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn-secondary { background: #fff; color: var(--accent); }
+.btn-secondary:hover { background: #f6e9ea; }
+
+/* ---------- Book grid ---------- */
+.book-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1.5rem;
+}
+
+.book-card {
+  background: #fff;
+  border: 1px solid #ddd2bf;
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+.book-card img { width: 100%; max-width: 200px; margin: 0 auto; border-radius: 3px; }
+.book-card h3 a { color: var(--text); text-decoration: none; }
+.book-card h3 a:hover,
+.book-card h3 a:focus-visible { text-decoration: underline; }
+.book-card p { margin: 0.15rem 0; }
+.author { color: var(--muted); }
+.price { font-weight: bold; font-size: 1.15rem; }
+
+/* Stock status: always written in words, colour is only extra help (WCAG 1.4.1) */
+.stock { font-weight: bold; font-size: 0.95rem; }
+.stock::before { margin-right: 0.35rem; }
+.in-stock { color: var(--green); }
+.in-stock::before { content: "✓"; }
+.low-stock { color: var(--amber); }
+.low-stock::before { content: "!"; }
+.out-of-stock { color: var(--grey); }
+.out-of-stock::before { content: "✕"; }
+
+/* ---------- Info boxes ---------- */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+.info-box {
+  background: #fff;
+  border-left: 5px solid var(--accent);
+  padding: 0.5rem 1.25rem 1rem;
+  border-radius: var(--radius);
+}
+.info-box h2 { font-size: 1.25rem; margin-top: 0.75rem; }
+
+/* ---------- Catalogue layout & filters ---------- */
+.catalogue-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 2rem;
+  align-items: start;
+  padding-bottom: 2rem;
+}
+
+.filters {
+  background: #fff;
+  border: 1px solid #ddd2bf;
+  border-radius: var(--radius);
+  padding: 0 1.25rem 1.25rem;
+}
+.filters h2 { font-size: 1.3rem; }
+.filters fieldset { border: 1px solid #bbb; border-radius: var(--radius); margin: 0 0 1rem; padding: 0.5rem 0.75rem; }
+.filters legend { font-weight: bold; padding: 0 0.25rem; }
+.filters label[for="max-price"] { display: block; font-weight: bold; margin-bottom: 0.4rem; }
+.filters select { width: 100%; margin-bottom: 1rem; }
+
+.check { display: flex; align-items: center; gap: 0.5rem; min-height: 36px; }
+.check input { width: 1.25rem; height: 1.25rem; accent-color: var(--accent); }
+
+#result-count { font-weight: bold; margin-top: 0; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--navy);
+  color: #fff;
+  padding: 1.5rem 0;
+  margin-top: 2rem;
+}
+.site-footer ul { list-style: none; padding: 0; margin: 0 0 0.75rem; display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.site-footer a { color: #fff; }
+.site-footer p { margin: 0; font-size: 0.95rem; }
+
+/* ---------- Responsive layout (WCAG 1.4.10 Reflow) ---------- */
+@media (max-width: 760px) {
+  h1 { font-size: 1.8rem; }
+
+  .menu-toggle { display: inline-block; }
+
+  .main-nav { width: 100%; }
+  .main-nav ul { flex-direction: column; padding-top: 0.5rem; }
+
+  /* With JavaScript, the menu is hidden until the button is pressed.
+     Without JavaScript, the menu stays visible (progressive enhancement). */
+  .js .main-nav[data-open="false"] { display: none; }
+  .no-js .menu-toggle { display: none; }
+
+  .catalogue-layout { grid-template-columns: 1fr; }
+  .search-row { flex-direction: column; }
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}

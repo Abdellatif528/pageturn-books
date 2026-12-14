@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browse books – PageTurn Books</title>
+  <meta name="description" content="Browse all books at PageTurn Books by genre and price.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">PageTurn <span>Books</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalogue.html" aria-current="page">Browse books</a></li>
+          <li><a href="basket.html">Basket <span class="basket-count">(0 items)</span></a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- WCAG 2.4.8: breadcrumb shows users where they are -->
+  <nav class="container breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li aria-current="page">Browse books</li>
+    </ol>
+  </nav>
+
+  <main id="main" tabindex="-1" class="container">
+    <h1>Browse books</h1>
+
+    <div class="catalogue-layout">
+      <!-- Filter form: the markup is here; the filtering script belongs to the team member doing search/filter (js/search.js) -->
+      <aside class="filters" aria-labelledby="filter-title">
+        <h2 id="filter-title">Filter books</h2>
+        <form id="filter-form">
+          <fieldset>
+            <legend>Genre</legend>
+            <div class="check"><input type="checkbox" id="g-classic" name="genre" value="classic"><label for="g-classic">Classic fiction</label></div>
+            <div class="check"><input type="checkbox" id="g-scifi" name="genre" value="scifi"><label for="g-scifi">Science fiction</label></div>
+            <div class="check"><input type="checkbox" id="g-gothic" name="genre" value="gothic"><label for="g-gothic">Gothic</label></div>
+          </fieldset>
+
+          <label for="max-price">Maximum price</label>
+          <select id="max-price" name="max-price">
+            <option value="">Any price</option>
+            <option value="5">Up to £5</option>
+            <option value="7">Up to £7</option>
+            <option value="10">Up to £10</option>
+          </select>
+
+          <button type="submit" class="btn btn-primary">Apply filters</button>
+        </form>
+      </aside>
+
+      <section aria-labelledby="results-title">
+        <h2 id="results-title" class="visually-hidden">Results</h2>
+        <!-- aria-live announces the number of results when filters change -->
+        <p id="result-count" aria-live="polite">Showing 6 books</p>
+
+        <ul class="book-grid" id="book-list">
+          <li class="book-card" data-genre="classic" data-price="7.99">
+            <img src="images/pride-and-prejudice.svg" alt="Cover of Pride and Prejudice by Jane Austen" width="200" height="300">
+            <h3><a href="book.html?id=1">Pride and Prejudice</a></h3>
+            <p class="author">Jane Austen</p>
+            <p class="price">£7.99</p>
+            <p class="stock in-stock">In stock</p>
+          </li>
+          <li class="book-card" data-genre="gothic" data-price="6.49">
+            <img src="images/frankenstein.svg" alt="Cover of Frankenstein by Mary Shelley" width="200" height="300">
+            <h3><a href="book.html?id=2">Frankenstein</a></h3>
+            <p class="author">Mary Shelley</p>
+            <p class="price">£6.49</p>
+            <p class="stock in-stock">In stock</p>
+          </li>
+          <li class="book-card" data-genre="classic" data-price="8.50">
+            <img src="images/jane-eyre.svg" alt="Cover of Jane Eyre by Charlotte Brontë" width="200" height="300">
+            <h3><a href="book.html?id=3">Jane Eyre</a></h3>
+            <p class="author">Charlotte Brontë</p>
+            <p class="price">£8.50</p>
+            <p class="stock low-stock">Only 2 left</p>
+          </li>
+          <li class="book-card" data-genre="classic" data-price="5.99">
+            <img src="images/great-expectations.svg" alt="Cover of Great Expectations by Charles Dickens" width="200" height="300">
+            <h3><a href="book.html?id=4">Great Expectations</a></h3>
+            <p class="author">Charles Dickens</p>
+            <p class="price">£5.99</p>
+            <p class="stock in-stock">In stock</p>
+          </li>
+          <li class="book-card" data-genre="scifi" data-price="4.99">
+            <img src="images/the-time-machine.svg" alt="Cover of The Time Machine by H. G. Wells" width="200" height="300">
+            <h3><a href="book.html?id=5">The Time Machine</a></h3>
+            <p class="author">H. G. Wells</p>
+            <p class="price">£4.99</p>
+            <p class="stock out-of-stock">Out of stock</p>
+          </li>
+          <li class="book-card" data-genre="classic" data-price="6.99">
+            <img src="images/little-women.svg" alt="Cover of Little Women by Louisa May Alcott" width="200" height="300">
+            <h3><a href="book.html?id=6">Little Women</a></h3>
+            <p class="author">Louisa May Alcott</p>
+            <p class="price">£6.99</p>
+            <p class="stock in-stock">In stock</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="accessibility.html">Accessibility statement</a></li>
+          <li><a href="privacy.html">Privacy notice</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+      <p>&copy; 2026 PageTurn Books. A student prototype – no real orders are taken.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>
