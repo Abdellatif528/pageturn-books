@@ -671,3 +671,10 @@ h1, h2 { -webkit-hyphens: auto; hyphens: auto; }
   html.text-xlarge h1 { font-size: 1.35rem; }
   html.text-large h1 { font-size: 1.6rem; }
 }
+/* Details list: on narrow screens put each value under its label.
+   With large text the label column ("First published") took almost
+   all the width, so values like "Gothic" showed one letter per line */
+@media (max-width: 400px) {
+  .detail-list { grid-template-columns: 1fr; row-gap: 0.15rem; }
+  .detail-list dd { margin-bottom: 0.6rem; }
+}
