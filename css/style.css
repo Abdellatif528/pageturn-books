@@ -664,3 +664,10 @@ html.high-contrast input[type="search"] {
 /* Long words in headings: break with a hyphen ("Franken-stein")
    instead of an odd split, when text is extra large on a narrow screen */
 h1, h2 { -webkit-hyphens: auto; hyphens: auto; }
+/* Chrome does not hyphenate every word, so on narrow screens with
+   extra-large text, make the main heading a little smaller so that
+   long titles like "Frankenstein" fit on one line */
+@media (max-width: 400px) {
+  html.text-xlarge h1 { font-size: 1.35rem; }
+  html.text-large h1 { font-size: 1.6rem; }
+}
