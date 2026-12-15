@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibility statement – PageTurn Books</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Loaded early so saved display settings apply before the page is drawn -->
+  <script src="js/toolbar.js"></script>
+</head>
+<body>
+  <!-- WCAG 2.4.1 Bypass Blocks: lets keyboard and screen reader users jump past the navigation -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">PageTurn <span>Books</span></a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalogue.html">Browse books</a></li>
+          <li><a href="basket.html">Basket <span class="basket-count">(0 items)</span></a></li>
+          <li><a href="accessibility.html" aria-current="page">Accessibility</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+    <nav class="container breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li aria-current="page">Accessibility statement</li>
+    </ol>
+  </nav>
+
+  <main id="main" tabindex="-1" class="container text-page">
+    <h1>Accessibility statement</h1>
+    <p class="lead">PageTurn Books wants as many people as possible to be able to use this website. This statement explains how accessible the site is, what we know is not yet perfect, and how to contact us.</p>
+
+    <div class="notice" role="note">
+      <p><strong>Student prototype.</strong> PageTurn Books is a university project, not a real shop. This statement follows the model wording published by the UK Government Digital Service so that it shows what a real statement should contain.</p>
+    </div>
+
+    <h2>Using this website</h2>
+    <p>You should be able to:</p>
+    <ul>
+      <li>make text larger, up to 400%, without the text spilling off the screen</li>
+      <li>use the <strong>Display settings</strong> button on every page to choose larger text, high contrast colours, an easy-read font, or highlighted links</li>
+      <li>move through the whole site, including the basket and checkout, using only a keyboard</li>
+      <li>use the site with a screen reader such as NVDA, JAWS or VoiceOver</li>
+      <li>use the site on a phone or tablet, in portrait or landscape</li>
+    </ul>
+    <p>AbilityNet has <a href="https://mcmw.abilitynet.org.uk/">advice on making your device easier to use</a> if you have a disability.</p>
+
+    <h2>How accessible this website is</h2>
+    <p>We aim to meet the <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) version 2.2</a> at level AA. We have checked every page with the WAVE and Google Lighthouse tools and by testing with a keyboard.</p>
+    <p>This website is <strong>partially compliant</strong> with WCAG 2.2 AA, because of the known issues listed below.</p>
+
+    <h2>Known issues</h2>
+    <ul>
+      <li>The site has not yet been tested by disabled users or with every screen reader. Automated tools find only part of the possible problems.</li>
+      <li>Book covers are simple pictures made for this prototype. Real book covers often contain text, which would need a full description.</li>
+      <li>If JavaScript is turned off, the catalogue still works, but the book details page, basket and checkout do not. We show a message explaining this.</li>
+      <li>Your basket and display settings are saved only in your own browser. If your browser blocks storage, they are not remembered.</li>
+    </ul>
+
+    <h2>What we have done</h2>
+    <table class="info-table">
+      <caption>Main accessibility features and the WCAG success criteria they support</caption>
+      <thead>
+        <tr><th scope="col">Feature</th><th scope="col">WCAG 2.2</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="Feature">Text alternatives for all book covers</td><td data-label="WCAG 2.2">1.1.1 Non-text Content (A)</td></tr>
+        <tr><td data-label="Feature">Headings, landmarks, labelled forms and data tables</td><td data-label="WCAG 2.2">1.3.1 Info and Relationships (A)</td></tr>
+        <tr><td data-label="Feature">Stock and errors shown in words, not by colour only</td><td data-label="WCAG 2.2">1.4.1 Use of Colour (A)</td></tr>
+        <tr><td data-label="Feature">Text contrast of at least 4.5:1</td><td data-label="WCAG 2.2">1.4.3 Contrast (Minimum) (AA)</td></tr>
+        <tr><td data-label="Feature">Layout works at 320 pixels wide and at 400% zoom</td><td data-label="WCAG 2.2">1.4.10 Reflow (AA)</td></tr>
+        <tr><td data-label="Feature">"Skip to main content" link</td><td data-label="WCAG 2.2">2.4.1 Bypass Blocks (A)</td></tr>
+        <tr><td data-label="Feature">Clear yellow focus outline</td><td data-label="WCAG 2.2">2.4.7 Focus Visible (AA)</td></tr>
+        <tr><td data-label="Feature">Buttons at least 44 by 44 pixels</td><td data-label="WCAG 2.2">2.5.8 Target Size (Minimum) (AA)</td></tr>
+        <tr><td data-label="Feature">Error summary and messages explaining how to fix mistakes</td><td data-label="WCAG 2.2">3.3.1, 3.3.3 (A, AA)</td></tr>
+        <tr><td data-label="Feature">Changes such as "added to basket" read out by screen readers</td><td data-label="WCAG 2.2">4.1.3 Status Messages (AA)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Feedback and contact information</h2>
+    <p>If you find a problem that we have not listed, or you need information in a different format such as large print, easy read or audio, please <a href="contact.html">contact us</a>. We will reply within 5 working days.</p>
+
+    <h2>Enforcement</h2>
+    <p>Under the Equality Act 2010, businesses that provide services to the public must make reasonable adjustments so that disabled people are not put at a disadvantage. If you are not happy with how we respond, you can contact the <a href="https://www.equalityadvisoryservice.com/">Equality Advisory and Support Service (EASS)</a>.</p>
+
+    <h2>Preparation of this statement</h2>
+    <p>This statement was prepared on 14 December 2026. The website was last tested on 14 December 2026 using WAVE, Google Lighthouse and keyboard-only testing.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="accessibility.html">Accessibility statement</a></li>
+          <li><a href="privacy.html">Privacy notice</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+      <p>&copy; 2026 PageTurn Books. A student prototype – no real orders are taken.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>

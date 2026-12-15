@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order confirmed – PageTurn Books</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Loaded early so saved display settings apply before the page is drawn -->
+  <script src="js/toolbar.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">PageTurn <span>Books</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalogue.html">Browse books</a></li>
+          <li><a href="basket.html">Basket <span class="basket-count">(0 items)</span></a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="container">
+    <ol class="steps" aria-label="Checkout progress">
+      <li class="step done"><span class="step-num">1</span> Basket <span class="visually-hidden">(completed)</span></li>
+      <li class="step done"><span class="step-num">2</span> Details and payment <span class="visually-hidden">(completed)</span></li>
+      <li class="step current" aria-current="step"><span class="step-num">3</span> Confirmation</li>
+    </ol>
+
+    <!-- js/confirmation.js fills this area -->
+    <div id="confirmation-area">
+      <h1>Order confirmation</h1>
+      <noscript><p>This page needs JavaScript to show your order.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="accessibility.html">Accessibility statement</a></li>
+          <li><a href="privacy.html">Privacy notice</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+      <p>&copy; 2026 PageTurn Books. A student prototype – no real orders are taken.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/confirmation.js"></script>
+</body>
+</html>

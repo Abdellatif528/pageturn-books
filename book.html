@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The title is updated by js/book.js with the book's name (WCAG 2.4.2 Page Titled) -->
+  <title>Book details – PageTurn Books</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Loaded early so saved display settings apply before the page is drawn -->
+  <script src="js/toolbar.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">PageTurn <span>Books</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalogue.html">Browse books</a></li>
+          <li><a href="basket.html">Basket <span class="basket-count">(0 items)</span></a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="container breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="catalogue.html">Browse books</a></li>
+      <li aria-current="page" id="crumb-title">Book details</li>
+    </ol>
+  </nav>
+
+  <main id="main" tabindex="-1" class="container">
+    <!-- js/book.js fills this area with the chosen book -->
+    <div id="book-detail">
+      <h1>Book details</h1>
+      <noscript>
+        <p>This page needs JavaScript to show the book. Please turn on JavaScript, or <a href="catalogue.html">go back to the list of books</a>.</p>
+      </noscript>
+    </div>
+
+    <!-- Status message read out by screen readers after "Add to basket" (WCAG 4.1.3 Status Messages) -->
+    <p id="basket-message" class="status-message" role="status" aria-live="polite"></p>
+
+    <p><a href="catalogue.html">&larr; Back to all books</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="accessibility.html">Accessibility statement</a></li>
+          <li><a href="privacy.html">Privacy notice</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+      <p>&copy; 2026 PageTurn Books. A student prototype – no real orders are taken.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/book.js"></script>
+</body>
+</html>

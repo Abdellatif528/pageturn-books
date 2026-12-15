@@ -13,6 +13,20 @@
   document.documentElement.classList.remove('no-js');
   document.documentElement.classList.add('js');
 
+  // Show the number of items in the basket on every page
+  window.updateBasketCount = function () {
+    var total = 0;
+    try {
+      var basket = JSON.parse(localStorage.getItem('pageturnBasket')) || [];
+      for (var i = 0; i < basket.length; i++) { total += basket[i].qty; }
+    } catch (e) { total = 0; }
+    var labels = document.querySelectorAll('.basket-count');
+    for (var j = 0; j < labels.length; j++) {
+      labels[j].textContent = '(' + total + (total === 1 ? ' item)' : ' items)');
+    }
+  };
+  window.updateBasketCount();
+
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('main-nav');
   if (!toggle || !nav) { return; }

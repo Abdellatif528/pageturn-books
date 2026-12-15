@@ -6,6 +6,8 @@
   <title>Browse books – PageTurn Books</title>
   <meta name="description" content="Browse all books at PageTurn Books by genre and price.">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Loaded early so saved display settings apply before the page is drawn -->
+  <script src="js/toolbar.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -39,10 +41,13 @@
     <h1>Browse books</h1>
 
     <div class="catalogue-layout">
-      <!-- Filter form: the markup is here; the filtering script belongs to the team member doing search/filter (js/search.js) -->
+      <!-- Filter form: made to work by js/search.js -->
       <aside class="filters" aria-labelledby="filter-title">
         <h2 id="filter-title">Filter books</h2>
         <form id="filter-form">
+          <label for="filter-search" class="field-label">Title or author</label>
+          <input type="search" id="filter-search" name="q" autocomplete="off">
+
           <fieldset>
             <legend>Genre</legend>
             <div class="check"><input type="checkbox" id="g-classic" name="genre" value="classic"><label for="g-classic">Classic fiction</label></div>
@@ -58,7 +63,10 @@
             <option value="10">Up to £10</option>
           </select>
 
-          <button type="submit" class="btn btn-primary">Apply filters</button>
+          <div class="filter-buttons">
+            <button type="submit" class="btn btn-primary">Apply filters</button>
+            <button type="button" class="btn btn-secondary" id="clear-filters">Clear filters</button>
+          </div>
         </form>
       </aside>
 
@@ -111,6 +119,10 @@
             <p class="stock in-stock">In stock</p>
           </li>
         </ul>
+
+        <div id="no-results" class="no-results" hidden>
+          <p>Try a different word, choose another genre, or <a href="catalogue.html">see all books</a>.</p>
+        </div>
       </section>
     </div>
   </main>
@@ -129,5 +141,6 @@
   </footer>
 
   <script src="js/nav.js"></script>
+  <script src="js/search.js"></script>
 </body>
 </html>

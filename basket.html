@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your basket – PageTurn Books</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Loaded early so saved display settings apply before the page is drawn -->
+  <script src="js/toolbar.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">PageTurn <span>Books</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalogue.html">Browse books</a></li>
+          <li><a href="basket.html" aria-current="page">Basket <span class="basket-count">(0 items)</span></a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="container breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li aria-current="page">Basket</li>
+    </ol>
+  </nav>
+
+  <main id="main" tabindex="-1" class="container">
+    <h1 id="basket-title" tabindex="-1">Your basket</h1>
+
+    <!-- Progress steps help users know where they are in the buying process (WCAG 2.4.8 Location) -->
+    <ol class="steps" aria-label="Checkout progress">
+      <li class="step current" aria-current="step"><span class="step-num">1</span> Basket</li>
+      <li class="step"><span class="step-num">2</span> Details and payment</li>
+      <li class="step"><span class="step-num">3</span> Confirmation</li>
+    </ol>
+
+    <!-- Announces changes such as "Quantity updated" or "Item removed" (WCAG 4.1.3) -->
+    <p id="basket-status" class="status-message" role="status" aria-live="polite"></p>
+
+    <!-- js/basket.js builds the basket here -->
+    <div id="basket-area">
+      <noscript>
+        <p>The basket needs JavaScript to work. Please turn on JavaScript to place an order.</p>
+      </noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="accessibility.html">Accessibility statement</a></li>
+          <li><a href="privacy.html">Privacy notice</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+      <p>&copy; 2026 PageTurn Books. A student prototype – no real orders are taken.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/basket.js"></script>
+</body>
+</html>

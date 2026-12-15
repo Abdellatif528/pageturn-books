@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us – PageTurn Books</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Loaded early so saved display settings apply before the page is drawn -->
+  <script src="js/toolbar.js"></script>
+</head>
+<body>
+  <!-- WCAG 2.4.1 Bypass Blocks: lets keyboard and screen reader users jump past the navigation -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">PageTurn <span>Books</span></a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalogue.html">Browse books</a></li>
+          <li><a href="basket.html">Basket <span class="basket-count">(0 items)</span></a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+    <nav class="container breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li aria-current="page">Contact us</li>
+    </ol>
+  </nav>
+
+  <main id="main" tabindex="-1" class="container text-page">
+    <h1>Contact us</h1>
+    <p class="lead">Questions about an order, a book, or using our website? We are happy to help.</p>
+
+    <div class="contact-layout">
+      <section aria-labelledby="ways-title">
+        <h2 id="ways-title">Other ways to contact us</h2>
+        <dl class="detail-list contact-list">
+          <dt>Phone</dt><dd><a href="tel:+441632960000">01632 960000</a></dd>
+          <dt>Text relay</dt><dd>Using Relay UK, dial 18001 then 01632 960000</dd>
+          <dt>Email</dt><dd><a href="mailto:help@pageturn.example">help@pageturn.example</a></dd>
+          <dt>Opening hours</dt><dd>Monday to Friday, 9am to 5pm</dd>
+        </dl>
+        <p class="small-note">These are example details for a student prototype.</p>
+      </section>
+
+      <section aria-labelledby="form-title">
+        <h2 id="form-title">Send us a message</h2>
+
+        <div id="error-summary" class="error-summary" tabindex="-1" aria-labelledby="error-summary-title" hidden>
+          <h3 id="error-summary-title">There is a problem</h3>
+          <ul id="error-list"></ul>
+        </div>
+
+        <div id="sent-message" class="confirm-panel sent-panel" tabindex="-1" hidden>
+          <p class="sent-title"><strong>Message sent</strong></p>
+          <p>Thank you. We will reply within 5 working days. (In this prototype, no message is really sent.)</p>
+        </div>
+
+        <form id="contact-form" class="checkout-form" novalidate>
+          <p class="form-intro">All fields are required unless marked <strong>(optional)</strong>.</p>
+
+          <div class="field">
+            <label for="c-name">Your name</label>
+            <p class="error-message" id="c-name-error" hidden></p>
+            <input type="text" id="c-name" name="name" autocomplete="name">
+          </div>
+
+          <div class="field">
+            <label for="c-email">Email address</label>
+            <p class="error-message" id="c-email-error" hidden></p>
+            <input type="email" id="c-email" name="email" autocomplete="email" spellcheck="false">
+          </div>
+
+          <div class="field">
+            <label for="c-topic">What is your message about?</label>
+            <p class="error-message" id="c-topic-error" hidden></p>
+            <select id="c-topic" name="topic">
+              <option value="">Choose a topic</option>
+              <option>An order</option>
+              <option>A book</option>
+              <option>Accessibility of this website</option>
+              <option>My personal data</option>
+              <option>Something else</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="c-message">Your message</label>
+            <p class="hint" id="c-message-hint">You can write up to 1,000 characters.</p>
+            <p class="error-message" id="c-message-error" hidden></p>
+            <textarea id="c-message" name="message" rows="6" aria-describedby="c-message-hint c-message-count"></textarea>
+            <p class="hint char-count" id="c-message-count">You have 1,000 characters left</p>
+            <p class="visually-hidden" id="c-message-announce" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="c-format">Do you need our reply in a different format? (optional)</label>
+            <select id="c-format" name="format">
+              <option value="">No, email is fine</option>
+              <option>Large print</option>
+              <option>Easy read</option>
+              <option>Audio</option>
+              <option>Braille</option>
+              <option>Phone call</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send message</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="accessibility.html">Accessibility statement</a></li>
+          <li><a href="privacy.html">Privacy notice</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+      <p>&copy; 2026 PageTurn Books. A student prototype – no real orders are taken.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

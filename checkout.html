@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout – PageTurn Books</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Loaded early so saved display settings apply before the page is drawn -->
+  <script src="js/toolbar.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">PageTurn <span>Books</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalogue.html">Browse books</a></li>
+          <li><a href="basket.html">Basket <span class="basket-count">(0 items)</span></a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="container breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="basket.html">Basket</a></li>
+      <li aria-current="page">Checkout</li>
+    </ol>
+  </nav>
+
+  <main id="main" tabindex="-1" class="container">
+    <h1>Checkout</h1>
+
+    <ol class="steps" aria-label="Checkout progress">
+      <li class="step done"><span class="step-num">1</span> Basket <span class="visually-hidden">(completed)</span></li>
+      <li class="step current" aria-current="step"><span class="step-num">2</span> Details and payment</li>
+      <li class="step"><span class="step-num">3</span> Confirmation</li>
+    </ol>
+
+    <!-- Error summary (pattern from the GOV.UK Design System).
+         It is filled and focused by js/checkout.js when there are mistakes. -->
+    <div id="error-summary" class="error-summary" tabindex="-1" aria-labelledby="error-summary-title" hidden>
+      <h2 id="error-summary-title">There is a problem</h2>
+      <ul id="error-list"></ul>
+    </div>
+
+    <div class="checkout-layout">
+      <!-- novalidate: we show our own clear messages instead of the browser's pop-ups -->
+      <form id="checkout-form" class="checkout-form" novalidate>
+        <p class="form-intro">All fields are required unless marked <strong>(optional)</strong>.</p>
+
+        <fieldset>
+          <legend>Your details</legend>
+
+          <div class="field">
+            <label for="full-name">Full name</label>
+            <p class="error-message" id="full-name-error" hidden></p>
+            <input type="text" id="full-name" name="fullName" autocomplete="name">
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <p class="hint" id="email-hint">We will send your order confirmation here.</p>
+            <p class="error-message" id="email-error" hidden></p>
+            <input type="email" id="email" name="email" autocomplete="email" spellcheck="false" aria-describedby="email-hint">
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number (optional)</label>
+            <p class="hint" id="phone-hint">Only used if there is a problem with delivery.</p>
+            <p class="error-message" id="phone-error" hidden></p>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-hint">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Delivery address</legend>
+
+          <div class="field">
+            <label for="address1">Address line 1</label>
+            <p class="error-message" id="address1-error" hidden></p>
+            <input type="text" id="address1" name="address1" autocomplete="address-line1">
+          </div>
+
+          <div class="field">
+            <label for="address2">Address line 2 (optional)</label>
+            <input type="text" id="address2" name="address2" autocomplete="address-line2">
+          </div>
+
+          <div class="field">
+            <label for="town">Town or city</label>
+            <p class="error-message" id="town-error" hidden></p>
+            <input type="text" id="town" name="town" autocomplete="address-level2" class="input-medium">
+          </div>
+
+          <div class="field">
+            <label for="postcode">Postcode</label>
+            <p class="hint" id="postcode-hint">For example, AL10 9AB</p>
+            <p class="error-message" id="postcode-error" hidden></p>
+            <input type="text" id="postcode" name="postcode" autocomplete="postal-code" class="input-short" aria-describedby="postcode-hint">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Payment</legend>
+
+          <!-- Honest notice: this is a student prototype, so no real card should be entered -->
+          <div class="notice" role="note">
+            <p><strong>This is a prototype. No payment is taken.</strong> Please do not enter real card details. You can use the test card number 4242 4242 4242 4242.</p>
+          </div>
+
+          <div class="field">
+            <label for="card-name">Name on card</label>
+            <p class="error-message" id="card-name-error" hidden></p>
+            <input type="text" id="card-name" name="cardName" autocomplete="cc-name">
+          </div>
+
+          <div class="field">
+            <label for="card-number">Card number</label>
+            <p class="hint" id="card-number-hint">The long number on the front of your card</p>
+            <p class="error-message" id="card-number-error" hidden></p>
+            <input type="text" id="card-number" name="cardNumber" autocomplete="cc-number" inputmode="numeric" spellcheck="false" aria-describedby="card-number-hint">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="expiry">Expiry date</label>
+              <p class="hint" id="expiry-hint">For example, 08/28</p>
+              <p class="error-message" id="expiry-error" hidden></p>
+              <input type="text" id="expiry" name="expiry" autocomplete="cc-exp" inputmode="numeric" class="input-short" aria-describedby="expiry-hint">
+            </div>
+
+            <div class="field">
+              <label for="cvc">Security code</label>
+              <p class="hint" id="cvc-hint">The last 3 digits on the back of your card</p>
+              <p class="error-message" id="cvc-error" hidden></p>
+              <input type="text" id="cvc" name="cvc" autocomplete="cc-csc" inputmode="numeric" class="input-short" aria-describedby="cvc-hint">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your choices</legend>
+
+          <!-- GDPR: marketing consent is optional and NOT ticked by default -->
+          <div class="check">
+            <input type="checkbox" id="marketing" name="marketing">
+            <label for="marketing">Send me emails about new books and offers (optional). You can unsubscribe at any time.</label>
+          </div>
+
+          <div class="field">
+            <p class="error-message" id="terms-error" hidden></p>
+            <div class="check">
+              <input type="checkbox" id="terms" name="terms">
+              <label for="terms">I have read the <a href="privacy.html">privacy notice</a> and agree to the terms of sale</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary btn-large" id="place-order">Place order</button>
+        <p><a href="basket.html">Go back to your basket</a></p>
+      </form>
+
+      <!-- Order summary: the total is visible the whole time, so there are no surprises -->
+      <aside class="basket-summary checkout-summary" aria-labelledby="checkout-summary-title">
+        <h2 id="checkout-summary-title">Your order</h2>
+        <div id="checkout-summary-content">
+          <p>Loading your basket…</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="accessibility.html">Accessibility statement</a></li>
+          <li><a href="privacy.html">Privacy notice</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+      <p>&copy; 2026 PageTurn Books. A student prototype – no real orders are taken.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
