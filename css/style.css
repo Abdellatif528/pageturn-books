@@ -661,3 +661,6 @@ html.high-contrast input[type="search"] {
    became taller than 100px, so its bottom edge showed as a yellow strip */
 .skip-link { top: -999px; }
 .skip-link:focus { top: 1rem; }
+/* Long words in headings: break with a hyphen ("Franken-stein")
+   instead of an odd split, when text is extra large on a narrow screen */
+h1, h2 { -webkit-hyphens: auto; hyphens: auto; }
