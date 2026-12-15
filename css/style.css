@@ -656,3 +656,8 @@ html.high-contrast input[type="search"] {
   color: #fff;
   border-color: #fff;
 }
+
+/* Skip link: hide it fully off-screen. With extra-large text the link
+   became taller than 100px, so its bottom edge showed as a yellow strip */
+.skip-link { top: -999px; }
+.skip-link:focus { top: 1rem; }
