@@ -1,7 +1,9 @@
 # PageTurn Books – accessible online bookshop (team prototype)
 
 A high-fidelity prototype of a small online bookshop, built with HTML, CSS and JavaScript to WCAG 2.2 level AA.
+
 **Live site:** https://abdellatif528.github.io/pageturn-books/
+
 ## How to run
 Open `index.html` in a web browser. No installation is needed.
 
