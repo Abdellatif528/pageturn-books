@@ -12,7 +12,7 @@ Open `index.html` in a web browser. No installation is needed.
 |---|---|---|
 | Abdellatif Bettayeb (Person 1) | Layout, navigation and shared stylesheet (planned role); then all remaining pages, display settings, testing (WAVE, Lighthouse, keyboard, zoom, VoiceOver) and fixes | `index.html`, `catalogue.html`, `book.html`, `basket.html`, `checkout.html`, `confirmation.html`, `accessibility.html`, `privacy.html`, `contact.html`, `css/style.css`, `js/`, `images/` |
 
-## Accessibility features (Person 1)
+## Accessibility features (Abdellatif Bettayeb)
 - Skip link, landmarks (`header`, `nav`, `main`, `footer`) and headings in order
 - Alt text on every book cover
 - Colour contrast at least 4.5:1, visible focus outline
